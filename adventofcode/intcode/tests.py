@@ -2,7 +2,7 @@
 from intcode import *
 
 
-def run_test(program, expected_mem=None, stdin=[], expected_out=None):
+def run_test(program, expected_mem=None, stdin=None, expected_out=None):
     mem = program[::]
     out = interpret_intcode(mem, stdin=stdin)
     if expected_mem is not None:
@@ -20,6 +20,10 @@ def test_day2():
     ]
     for program, expected in tests:
         run_test(program, expected)
+
+
+def test_input_output():
+    run_test([3,0,4,0,99], stdin=[42], expected_out=[42])
 
 
 def test_day5_basic():
