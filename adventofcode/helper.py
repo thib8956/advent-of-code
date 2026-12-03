@@ -7,7 +7,7 @@ import urllib.request
 from pathlib import Path
 
 MIN_YEAR = 2015
-MAX_YEAR = 2025
+MAX_YEAR = 2026
 ROOTPATH = Path(os.path.dirname(os.path.realpath(__file__)))
 TEMPLATE = """import fileinput
 

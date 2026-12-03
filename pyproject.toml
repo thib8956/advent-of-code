@@ -11,4 +11,3 @@ aoc = "adventofcode.aoc:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-
