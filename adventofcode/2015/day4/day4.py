@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import sys
 from hashlib import md5
 from multiprocessing import Process, Value

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import fileinput
 
 
@@ -73,5 +72,6 @@ def evaluate_instruction(start_wire, instructions, state={}):
 
 
 if __name__ == "__main__":
-    lines = [x.rstrip() for x in fileinput.input()]
-    main(lines)
+    with fileinput.input() as f:
+        lines = [x.rstrip() for x in f]
+        main(lines)

@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-from itertools import islice
+import fileinput
+from itertools import islice, pairwise
 
 VOWELS = "aeiou"
 BAD = ["ab", "cd", "pq", "xy"]
@@ -30,7 +30,7 @@ def part1(inp):
         """
         if any(x in line for x in BAD) or sum(1 for x in line if x in VOWELS) < 3:
             continue
-        total += any(a == b for a, b in zip(line, line[1:]))
+        total += any(a == b for a, b in pairwise(line))
     print("Part 1: ", total)
 
 
@@ -71,8 +71,7 @@ def part2(inp):
 
 
 if __name__ == "__main__":
-    import fileinput
-
-    lines = [x.rstrip() for x in fileinput.input()]
-    part1(lines)
-    part2(lines)
+    with fileinput.input() as f:
+        lines = [x.rstrip() for x in f]
+        part1(lines)
+        part2(lines)

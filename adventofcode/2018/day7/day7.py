@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import re
 from bisect import insort
 from collections import defaultdict
@@ -6,7 +5,7 @@ from collections import defaultdict
 
 def topological_sort(graph, reverse_deps):
     # find starting nodes: with no incoming edges (aka indegree 0)
-    queue = sorted([task for task in graph.keys() if reverse_deps[task] == set()])
+    queue = sorted([task for task in graph if reverse_deps[task] == set()])
     order = []
     seen = set()
     while queue != []:
@@ -35,7 +34,7 @@ def main(inp):
 
 
     done = []
-    doing = dict()
+    doing = {}
 
     workers = 5
     step = 0
@@ -60,11 +59,11 @@ def main(inp):
         if len(done) == number_of_tasks:
             break
         step += 1
-        print(f"{step}\t{'\t'.join(x[0] for x in doing.values())}")
-    print(step)
+        #print(f"{step}\t{'\t'.join(x[0] for x in doing.values())}")
+    #print(step)
 
 def get_task(graph, reverse_deps, done, doing):
-    queue = sorted([task for task in graph.keys() if all(x in done for x in reverse_deps[task])])
+    queue = sorted([task for task in graph if all(x in done for x in reverse_deps[task])])
     doingg = [x[0] for x in doing.values()]
     for t in queue:
         if t not in done and t not in doingg:
@@ -75,9 +74,7 @@ def get_task(graph, reverse_deps, done, doing):
 def is_task_done(task, step):
     letter, start_t = task
     duration = ord(letter) - ord("A") + 61
-    if step - start_t >= duration:
-        return True
-    return False
+    return step - start_t >= duration
 
 
 if __name__ == '__main__':
@@ -85,4 +82,3 @@ if __name__ == '__main__':
     infile = sys.argv[1] if len(sys.argv) > 1 else "example.txt"
     with open(infile) as inp:
         main([l.rstrip() for l in inp])
-

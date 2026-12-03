@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+import fileinput
 from functools import reduce
 from operator import mul
 
@@ -20,9 +20,12 @@ def part2(inp):
     print("Part 2:", total)
 
 
-if __name__ == "__main__":
-    import fileinput
-
-    lines = [x.rstrip() for x in fileinput.input()]
+def main(f):
+    lines = [x.rstrip() for x in f]
     part1(lines)
     part2(lines)
+
+
+if __name__ == "__main__":
+    with fileinput.input() as f:
+        main(f)

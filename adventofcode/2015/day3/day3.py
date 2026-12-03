@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import fileinput
 from itertools import zip_longest
 
@@ -48,5 +47,5 @@ def main(inp):
 
 
 if __name__ == "__main__":
-    inp = next(x.rstrip() for x in fileinput.input())
-    main(inp)
+    with fileinput.input() as f:
+        main(f.readline().rstrip())
